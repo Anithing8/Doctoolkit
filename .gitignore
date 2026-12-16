@@ -1,0 +1,16 @@
+# Gradle & Build outputs
+.gradle/
+.kotlin/
+.build-outputs/
+build/
+app/build/
+
+# Local IDE / SDK files
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Keep Gradle wrapper & base64 keystore tracked for CI
+!gradle/wrapper/gradle-wrapper.jar
+!debug.keystore.base64

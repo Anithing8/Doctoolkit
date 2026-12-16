@@ -63,8 +63,8 @@ const themeText = document.getElementById('themeText');
 function applyTheme(isDark) {
   document.documentElement.classList.toggle('dark', isDark);
   themeIcon.className = isDark
-    ? 'ph ph-sun text-sm text-[#d99b66]'
-    : 'ph ph-moon text-sm text-[#b86b35]';
+    ? 'ph ph-sun text-sm text-[#e2b96f]'
+    : 'ph ph-moon text-sm text-[#a8792e]';
   themeText.innerText = isDark ? 'Light' : 'Dark';
   try { localStorage.setItem(STORAGE_THEME, isDark ? 'dark' : 'light'); } catch {}
 }
@@ -113,7 +113,7 @@ function updateWorkspacePinUI() {
   const icon = document.getElementById('workspacePinIcon');
   const label = document.getElementById('workspacePinLabel');
   icon.className = isFav
-    ? 'ph-fill ph-bookmark-simple text-base text-[#b86b35] dark:text-[#d99b66]'
+    ? 'ph-fill ph-bookmark-simple text-base text-[#a8792e] dark:text-[#e2b96f]'
     : 'ph ph-bookmark-simple text-base';
   label.innerText = isFav ? 'Bookmarked' : 'Bookmark';
 }
@@ -180,9 +180,9 @@ function renderQuickAccess() {
     const chip = document.createElement('button');
     chip.type = 'button';
     chip.className = `inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border ${
-      isFav ? 'border-[#b86b35]/60 dark:border-[#d99b66]/60' : 'border-gray-200 dark:border-slate-800'
-    } bg-white dark:bg-slate-900 text-xs font-semibold hover:border-navy-600 dark:hover:border-navy-300 transition-colors`;
-    chip.innerHTML = `<span class="text-navy-600 dark:text-navy-300">${tool.icon}</span><span>${tool.name}</span>`;
+      isFav ? 'border-[#a8792e]/60 dark:border-[#e2b96f]/60' : 'border-gray-200 dark:border-slate-800'
+    } bg-white dark:bg-slate-900 text-xs font-semibold hover:border-claret-600 dark:hover:border-claret-300 transition-colors`;
+    chip.innerHTML = `<span class="text-claret-600 dark:text-claret-300">${tool.icon}</span><span>${tool.name}</span>`;
     chip.addEventListener('click', () => showWorkspace(tool));
     listEl.appendChild(chip);
   });
@@ -219,7 +219,7 @@ function renderDashboard(filterQuery = '') {
     card.className = 'p-4 flex items-center justify-between gap-3 group';
     card.innerHTML = `
       <div class="flex items-start gap-3 min-w-0">
-        <div class="w-11 h-11 shrink-0 rounded-xl bg-navy-50 dark:bg-[#1b283d] flex items-center justify-center text-xl text-navy-600 dark:text-navy-300">
+        <div class="w-11 h-11 shrink-0 rounded-xl bg-claret-50 dark:bg-[#311924] flex items-center justify-center text-xl text-claret-600 dark:text-claret-300">
           ${tool.icon}
         </div>
         <div class="min-w-0">
@@ -230,7 +230,7 @@ function renderDashboard(filterQuery = '') {
       </div>
       <div class="flex items-center gap-1 shrink-0">
         <button type="button" class="pin-btn p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800" title="Bookmark">
-          <i class="${isFav ? 'ph-fill text-[#b86b35] dark:text-[#d99b66]' : 'ph text-gray-400 dark:text-slate-500'} ph-bookmark-simple text-base"></i>
+          <i class="${isFav ? 'ph-fill text-[#a8792e] dark:text-[#e2b96f]' : 'ph text-gray-400 dark:text-slate-500'} ph-bookmark-simple text-base"></i>
         </button>
         <i class="ph ph-caret-right text-gray-400 dark:text-slate-500 opacity-60"></i>
       </div>
@@ -247,14 +247,14 @@ function renderDashboard(filterQuery = '') {
 
 const inputClass = 'w-full text-sm p-3 rounded-xl studio-input focus:outline-none text-gray-900 dark:text-slate-100';
 const labelClass = 'block text-[11px] font-semibold mb-1.5 uppercase tracking-wider text-gray-500 dark:text-slate-400';
-const btnClass = 'w-full py-3 mt-2 bg-navy-600 hover:bg-navy-700 dark:bg-navy-300 dark:hover:bg-navy-200 text-white dark:text-navy-950 text-sm font-semibold rounded-xl transition-colors';
+const btnClass = 'w-full py-3 mt-2 bg-claret-600 hover:bg-claret-700 dark:bg-claret-300 dark:hover:bg-claret-200 text-white dark:text-claret-950 text-sm font-semibold rounded-xl transition-colors';
 
 window.updateCompUI = function(selectedVal) {
   ['max', 'bal', 'hq'].forEach(id => {
     const lbl = document.getElementById(`lbl-${id}`);
     if (!lbl) return;
     lbl.className = id === selectedVal
-      ? 'relative flex items-center justify-between p-4 border-2 rounded-xl cursor-pointer transition-all border-[#b86b35] dark:border-[#d99b66] bg-[#fdf4ec] dark:bg-[#261e17]'
+      ? 'relative flex items-center justify-between p-4 border-2 rounded-xl cursor-pointer transition-all border-[#a8792e] dark:border-[#e2b96f] bg-[#fcf6ea] dark:bg-[#2a2114]'
       : 'relative flex items-center justify-between p-4 border rounded-xl cursor-pointer transition-all border-gray-200 dark:border-slate-700';
   });
 };
@@ -276,9 +276,10 @@ function renderToolForm(tool) {
           <option value="blur">Soft Background Blur</option>
         </select>
       </div>
-      <div><label class="${labelClass}">Backdrop Tolerance</label><input type="range" id="bgTol" min="18" max="95" value="44" class="w-full" /></div>
-      <div><label class="${labelClass}">Edge Feathering</label><input type="range" id="bgFeather" min="0" max="24" value="10" class="w-full" /></div>
-      <button onclick="processBgRemove()" class="${btnClass}">Remove Background</button>`;
+      <div><label class="${labelClass}">Cutout Sensitivity</label><input type="range" id="bgTol" min="20" max="85" value="55" class="w-full" /></div>
+      <div><label class="${labelClass}">Edge Feathering</label><input type="range" id="bgFeather" min="0" max="100" value="35" class="w-full" /></div>
+      <label class="flex items-center gap-2.5 text-sm cursor-pointer"><input type="checkbox" id="bgDecontam" checked class="w-4 h-4" /> Remove edge color spill (cleaner hair &amp; shoulders)</label>
+      <button id="bgSubmitBtn" onclick="processBgRemove()" class="${btnClass}">Remove Background</button>`;
   } else if (tool.type === 'universal') {
     c.innerHTML = `
       <div><label class="${labelClass}">Document Requirement</label>
@@ -387,7 +388,7 @@ function renderToolForm(tool) {
       <div><label class="${labelClass}">Watermark Text</label><input type="text" id="wmText" value="FOR VERIFICATION ONLY" class="${inputClass}" /></div>
       <div class="grid grid-cols-2 gap-3">
         <div><label class="${labelClass}">Placement</label><select id="wmPlace" class="${inputClass}"><option value="tile">Diagonal Pattern</option><option value="center">Centered</option><option value="corner">Bottom Right</option></select></div>
-        <div><label class="${labelClass}">Ink Color</label><select id="wmColor" class="${inputClass}"><option value="#1e3a5f">Prussian Navy</option><option value="#14161a">Charcoal</option><option value="#ffffff">Pure White</option><option value="#b42318">Stamp Red</option></select></div>
+        <div><label class="${labelClass}">Ink Color</label><select id="wmColor" class="${inputClass}"><option value="#7a1f3d">Deep Claret</option><option value="#1c171b">Charcoal</option><option value="#ffffff">Pure White</option><option value="#b42318">Stamp Red</option></select></div>
       </div>
       <div><label class="${labelClass}">Opacity</label><input type="range" id="wmAlpha" min="15" max="85" value="38" class="w-full" /></div>
       <button onclick="processWatermark()" class="${btnClass}">Apply Watermark</button>`;
@@ -408,15 +409,15 @@ function renderToolForm(tool) {
         <div class="space-y-2.5">
           <label class="relative flex items-center justify-between p-4 border rounded-xl cursor-pointer border-gray-200 dark:border-slate-700" id="lbl-max">
             <div class="flex items-center gap-3"><input type="radio" name="compLevel" value="max" onchange="updateCompUI(this.value)" /><div><div class="font-semibold text-sm">Maximum Compression</div><div class="text-xs text-gray-500 dark:text-slate-400">Smallest size for strict upload caps</div></div></div>
-            <span class="copper-badge text-[10px] font-bold px-2.5 py-1 rounded-full">~70%</span>
+            <span class="gold-badge text-[10px] font-bold px-2.5 py-1 rounded-full">~70%</span>
           </label>
-          <label class="relative flex items-center justify-between p-4 border-2 rounded-xl cursor-pointer border-[#b86b35] dark:border-[#d99b66] bg-[#fdf4ec] dark:bg-[#261e17]" id="lbl-bal">
+          <label class="relative flex items-center justify-between p-4 border-2 rounded-xl cursor-pointer border-[#a8792e] dark:border-[#e2b96f] bg-[#fcf6ea] dark:bg-[#2a2114]" id="lbl-bal">
             <div class="flex items-center gap-3"><input type="radio" name="compLevel" value="bal" checked onchange="updateCompUI(this.value)" /><div><div class="font-semibold text-sm">Balanced</div><div class="text-xs text-gray-500 dark:text-slate-400">Clear text with major size reduction</div></div></div>
-            <span class="copper-badge text-[10px] font-bold px-2.5 py-1 rounded-full">~50%</span>
+            <span class="gold-badge text-[10px] font-bold px-2.5 py-1 rounded-full">~50%</span>
           </label>
           <label class="relative flex items-center justify-between p-4 border rounded-xl cursor-pointer border-gray-200 dark:border-slate-700" id="lbl-hq">
             <div class="flex items-center gap-3"><input type="radio" name="compLevel" value="hq" onchange="updateCompUI(this.value)" /><div><div class="font-semibold text-sm">High Quality</div><div class="text-xs text-gray-500 dark:text-slate-400">Print clarity, moderate reduction</div></div></div>
-            <span class="copper-badge text-[10px] font-bold px-2.5 py-1 rounded-full">~30%</span>
+            <span class="gold-badge text-[10px] font-bold px-2.5 py-1 rounded-full">~30%</span>
           </label>
         </div>
       </div>
@@ -470,8 +471,8 @@ function renderSplitWipe(preview) {
       </div>
       <div class="wipe-divider" id="wipeDivider"></div>
       <div class="wipe-handle" id="wipeHandle"><i class="ph ph-arrows-left-right text-base"></i></div>
-      <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-[#17273e]/80 text-[#f8f7f4] text-[9.5px] font-semibold tracking-wider pointer-events-none">BEFORE</span>
-      <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-navy-600/85 text-white text-[9.5px] font-semibold tracking-wider pointer-events-none">AFTER</span>
+      <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-[#2b121d]/85 text-[#fbf9f6] text-[9.5px] font-semibold tracking-wider pointer-events-none">BEFORE</span>
+      <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-claret-600/90 text-white text-[9.5px] font-semibold tracking-wider pointer-events-none">AFTER</span>
     </div>
   `;
   const frame = document.getElementById('wipeFrame');
@@ -500,7 +501,7 @@ function renderSplitWipe(preview) {
 function setCompareMode(mode) {
   activeCompareMode = mode;
   const preview = document.getElementById('previewContainer');
-  const activeCls = 'px-3 py-1 rounded-md bg-navy-600 dark:bg-navy-300 text-white dark:text-navy-950';
+  const activeCls = 'px-3 py-1 rounded-md bg-claret-600 dark:bg-claret-300 text-white dark:text-claret-950';
   const idleCls = 'px-3 py-1 rounded-md text-gray-500 dark:text-slate-400';
 
   document.getElementById('showSplitBtn').className = mode === 'split' ? activeCls : idleCls;
@@ -545,7 +546,7 @@ function showResult(dataUrl, filename, isPdf = false, opts = {}) {
 
   if (isPdf) {
     preview.classList.remove('checker-bg');
-    preview.innerHTML = '<div class="py-8 text-center text-sm text-gray-600 dark:text-slate-300 font-medium"><i class="ph ph-file-pdf text-2xl align-middle mr-1 text-navy-600 dark:text-navy-300"></i> PDF ready to save</div>';
+    preview.innerHTML = '<div class="py-8 text-center text-sm text-gray-600 dark:text-slate-300 font-medium"><i class="ph ph-file-pdf text-2xl align-middle mr-1 text-claret-600 dark:text-claret-300"></i> PDF ready to save</div>';
   } else if (lastOriginalUrl) {
     setCompareMode('split');
   } else {
@@ -592,22 +593,113 @@ function drawCenterCropped(ctx, img, targetW, targetH) {
   ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
 }
 
-async function processBgRemove() {
-  const file = document.getElementById('bgFile').files[0];
-  if (!file) return alert('Select a portrait photo first.');
-  const backdrop = document.getElementById('bgBackdrop').value;
-  const tol = parseInt(document.getElementById('bgTol').value, 10);
-  const feather = parseInt(document.getElementById('bgFeather').value, 10);
-  const { img, dataUrl } = await loadImage(file);
-  const canvas = document.createElement('canvas');
-  canvas.width = img.width; canvas.height = img.height;
-  const ctx = canvas.getContext('2d');
-  ctx.drawImage(img, 0, 0);
-  const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-  const d = imgData.data;
-  const w = canvas.width, h = canvas.height;
+let selfieSegmenterInstance = null;
 
-  // Sample border average color
+async function runPortraitSegmentation(sourceCanvas) {
+  if (typeof window.SelfieSegmentation !== 'function') return null;
+  try {
+    if (!selfieSegmenterInstance) {
+      selfieSegmenterInstance = new window.SelfieSegmentation({
+        locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/${file}`
+      });
+      selfieSegmenterInstance.setOptions({ modelSelection: 1 });
+    }
+    return await new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => reject(new Error('Segmentation timeout')), 12000);
+      selfieSegmenterInstance.onResults((results) => {
+        clearTimeout(timeout);
+        if (!results || !results.segmentationMask) {
+          resolve(null);
+          return;
+        }
+        const maskCanvas = document.createElement('canvas');
+        maskCanvas.width = sourceCanvas.width;
+        maskCanvas.height = sourceCanvas.height;
+        const mctx = maskCanvas.getContext('2d');
+        mctx.drawImage(results.segmentationMask, 0, 0, sourceCanvas.width, sourceCanvas.height);
+        const mData = mctx.getImageData(0, 0, sourceCanvas.width, sourceCanvas.height).data;
+        const alpha = new Float32Array(sourceCanvas.width * sourceCanvas.height);
+        for (let i = 0; i < alpha.length; i++) {
+          alpha[i] = mData[i * 4] / 255.0;
+        }
+        resolve(alpha);
+      });
+      selfieSegmenterInstance.send({ image: sourceCanvas }).catch((err) => {
+        clearTimeout(timeout);
+        reject(err);
+      });
+    });
+  } catch {
+    return null;
+  }
+}
+
+function boxMeanFloat(src, w, h, radius) {
+  const tmp = new Float32Array(w * h);
+  const dst = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) {
+    const row = y * w;
+    let sum = 0;
+    const initEnd = Math.min(w - 1, radius);
+    for (let x = 0; x <= initEnd; x++) sum += src[row + x];
+    let count = initEnd + 1;
+    tmp[row] = sum / count;
+    for (let x = 1; x < w; x++) {
+      const addX = x + radius;
+      const remX = x - radius - 1;
+      if (addX < w) { sum += src[row + addX]; count++; }
+      if (remX >= 0) { sum -= src[row + remX]; count--; }
+      tmp[row + x] = sum / count;
+    }
+  }
+  for (let x = 0; x < w; x++) {
+    let sum = 0;
+    const initEnd = Math.min(h - 1, radius);
+    for (let y = 0; y <= initEnd; y++) sum += tmp[y * w + x];
+    let count = initEnd + 1;
+    dst[x] = sum / count;
+    for (let y = 1; y < h; y++) {
+      const addY = y + radius;
+      const remY = y - radius - 1;
+      if (addY < h) { sum += tmp[addY * w + x]; count++; }
+      if (remY >= 0) { sum -= tmp[remY * w + x]; count--; }
+      dst[y * w + x] = sum / count;
+    }
+  }
+  return dst;
+}
+
+function guidedRefineAlpha(guide, alpha, w, h, radius, eps) {
+  const n = w * h;
+  const meanI = boxMeanFloat(guide, w, h, radius);
+  const meanP = boxMeanFloat(alpha, w, h, radius);
+  const ip = new Float32Array(n);
+  const ii = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    ip[i] = guide[i] * alpha[i];
+    ii[i] = guide[i] * guide[i];
+  }
+  const meanIP = boxMeanFloat(ip, w, h, radius);
+  const meanII = boxMeanFloat(ii, w, h, radius);
+  const a = new Float32Array(n);
+  const b = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const varI = Math.max(0, meanII[i] - meanI[i] * meanI[i]);
+    const covIP = meanIP[i] - meanI[i] * meanP[i];
+    a[i] = covIP / (varI + eps);
+    b[i] = meanP[i] - a[i] * meanI[i];
+  }
+  const meanA = boxMeanFloat(a, w, h, radius);
+  const meanB = boxMeanFloat(b, w, h, radius);
+  const out = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const v = meanA[i] * guide[i] + meanB[i];
+    out[i] = v < 0 ? 0 : v > 1 ? 1 : v;
+  }
+  return out;
+}
+
+function fallbackBorderAlpha(d, w, h, sensitivity, featherPct) {
   let sr = 0, sg = 0, sb = 0, n = 0;
   for (let x = 0; x < w; x += Math.max(1, Math.floor(w / 40))) {
     for (const y of [0, h - 1]) {
@@ -616,19 +708,20 @@ async function processBgRemove() {
     }
   }
   const rr = sr / n, rg = sg / n, rb = sb / n;
+  const tol = 22 + sensitivity * 58;
+  const feather = 4 + featherPct * 24;
+  const softLimit = tol + feather;
   const visited = new Uint8Array(w * h);
   const queue = [];
   const dist = (idx) => {
     const i = idx * 4;
     return Math.hypot(d[i] - rr, d[i + 1] - rg, d[i + 2] - rb);
   };
-  const softLimit = tol + feather;
   const tryPush = (idx) => {
     if (!visited[idx] && dist(idx) <= softLimit) { visited[idx] = 1; queue.push(idx); }
   };
   for (let x = 0; x < w; x++) { tryPush(x); tryPush((h - 1) * w + x); }
   for (let y = 0; y < h; y++) { tryPush(y * w); tryPush(y * w + w - 1); }
-
   let head = 0;
   while (head < queue.length) {
     const cur = queue[head++];
@@ -638,38 +731,137 @@ async function processBgRemove() {
     if (cy > 0) tryPush(cur - w);
     if (cy < h - 1) tryPush(cur + w);
   }
+  const alpha = new Float32Array(w * h);
   for (let i = 0; i < w * h; i++) {
-    if (visited[i]) {
+    if (!visited[i]) {
+      alpha[i] = 1.0;
+    } else {
       const dd = dist(i);
-      if (dd <= tol || feather === 0) {
-        d[i * 4 + 3] = 0;
-      } else {
+      if (dd <= tol) alpha[i] = 0.0;
+      else {
         const t = Math.min(1, Math.max(0, (dd - tol) / feather));
-        d[i * 4 + 3] = Math.round(t * t * (3 - 2 * t) * 255);
+        alpha[i] = t * t * (3 - 2 * t);
       }
     }
   }
-  ctx.putImageData(imgData, 0, 0);
+  return alpha;
+}
 
-  if (backdrop === 'transparent') {
-    showResult(canvas.toDataURL('image/png'), 'portrait_cutout.png', false, { originalUrl: dataUrl, transparent: true, meta: `${w}×${h} px • PNG` });
-  } else if (backdrop === 'blur') {
-    const out = document.createElement('canvas');
-    out.width = w; out.height = h;
-    const octx = out.getContext('2d');
-    octx.filter = 'blur(12px)';
-    octx.drawImage(img, 0, 0, w, h);
-    octx.filter = 'none';
-    octx.drawImage(canvas, 0, 0);
-    showResult(out.toDataURL('image/jpeg', 0.95), 'portrait_soft_blur.jpg', false, { originalUrl: dataUrl, meta: `Soft Blur • ${w}×${h} px` });
-  } else {
-    const out = document.createElement('canvas');
-    out.width = w; out.height = h;
-    const octx = out.getContext('2d');
-    octx.fillStyle = backdrop;
-    octx.fillRect(0, 0, w, h);
-    octx.drawImage(canvas, 0, 0);
-    showResult(out.toDataURL('image/jpeg', 0.95), 'portrait_backdrop.jpg', false, { originalUrl: dataUrl, meta: `${w}×${h} px • JPG` });
+async function processBgRemove() {
+  const file = document.getElementById('bgFile').files[0];
+  if (!file) return alert('Select a portrait photo first.');
+  const btn = document.getElementById('bgSubmitBtn');
+  const origLabel = btn ? btn.innerText : 'Remove Background';
+  if (btn) { btn.disabled = true; btn.innerText = 'Isolating subject…'; }
+
+  try {
+    const backdrop = document.getElementById('bgBackdrop').value;
+    const sensitivity = parseInt(document.getElementById('bgTol').value, 10) / 100;
+    const featherPct = parseInt(document.getElementById('bgFeather').value, 10) / 100;
+    const decontam = document.getElementById('bgDecontam')?.checked ?? true;
+
+    const { img, dataUrl } = await loadImage(file);
+    const maxEdge = 1280;
+    const scale = Math.min(1, maxEdge / Math.max(img.width, img.height));
+    const w = Math.max(1, Math.round(img.width * scale));
+    const h = Math.max(1, Math.round(img.height * scale));
+
+    const srcCanvas = document.createElement('canvas');
+    srcCanvas.width = w; srcCanvas.height = h;
+    const sctx = srcCanvas.getContext('2d');
+    sctx.drawImage(img, 0, 0, w, h);
+
+    const imgData = sctx.getImageData(0, 0, w, h);
+    const d = imgData.data;
+
+    let alpha = await runPortraitSegmentation(srcCanvas);
+    if (!alpha) {
+      alpha = fallbackBorderAlpha(d, w, h, sensitivity, featherPct);
+    } else {
+      // Luminance-guided edge snapping + S-curve calibration
+      const guide = new Float32Array(w * h);
+      for (let i = 0; i < w * h; i++) {
+        const p = i * 4;
+        guide[i] = (0.299 * d[p] + 0.587 * d[p + 1] + 0.114 * d[p + 2]) / 255.0;
+      }
+      const radius = Math.max(4, Math.min(14, Math.round(Math.min(w, h) * 0.008)));
+      alpha = guidedRefineAlpha(guide, alpha, w, h, radius, 0.0012);
+
+      const center = 0.72 - sensitivity * 0.42;
+      const halfBand = 0.04 + featherPct * 0.14;
+      const low = Math.max(0.02, center - halfBand);
+      const high = Math.min(0.98, center + halfBand);
+      const inv = 1 / Math.max(0.001, high - low);
+      for (let i = 0; i < alpha.length; i++) {
+        const t = Math.min(1, Math.max(0, (alpha[i] - low) * inv));
+        alpha[i] = t * t * (3 - 2 * t);
+      }
+    }
+
+    // Foreground color decontamination along semi-transparent hair/collar edge
+    const outData = new Uint8ClampedArray(d);
+    if (decontam) {
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const idx = y * w + x;
+          const a = alpha[idx];
+          if (a <= 0.02 || a >= 0.96) continue;
+          let sr = 0, sg = 0, sb = 0, sw = 0;
+          for (let dy = -3; dy <= 3; dy++) {
+            const ny = y + dy;
+            if (ny < 0 || ny >= h) continue;
+            for (let dx = -3; dx <= 3; dx++) {
+              const nx = x + dx;
+              if (nx < 0 || nx >= w) continue;
+              const nIdx = ny * w + nx;
+              if (alpha[nIdx] >= 0.94) {
+                const wgt = 1 / (1 + dx * dx + dy * dy);
+                const np = nIdx * 4;
+                sr += d[np] * wgt; sg += d[np + 1] * wgt; sb += d[np + 2] * wgt; sw += wgt;
+              }
+            }
+          }
+          if (sw > 0) {
+            const p = idx * 4;
+            const blend = (1 - a) * 0.85;
+            outData[p] = Math.round(d[p] * (1 - blend) + (sr / sw) * blend);
+            outData[p + 1] = Math.round(d[p + 1] * (1 - blend) + (sg / sw) * blend);
+            outData[p + 2] = Math.round(d[p + 2] * (1 - blend) + (sb / sw) * blend);
+          }
+        }
+      }
+    }
+
+    for (let i = 0; i < alpha.length; i++) {
+      outData[i * 4 + 3] = Math.round(alpha[i] * 255);
+    }
+
+    const fgCanvas = document.createElement('canvas');
+    fgCanvas.width = w; fgCanvas.height = h;
+    fgCanvas.getContext('2d').putImageData(new ImageData(outData, w, h), 0, 0);
+
+    if (backdrop === 'transparent') {
+      showResult(fgCanvas.toDataURL('image/png'), 'portrait_cutout.png', false, { originalUrl: dataUrl, transparent: true, meta: `${w}×${h} px • PNG` });
+    } else if (backdrop === 'blur') {
+      const out = document.createElement('canvas');
+      out.width = w; out.height = h;
+      const octx = out.getContext('2d');
+      octx.filter = 'blur(14px)';
+      octx.drawImage(srcCanvas, 0, 0, w, h);
+      octx.filter = 'none';
+      octx.drawImage(fgCanvas, 0, 0);
+      showResult(out.toDataURL('image/jpeg', 0.95), 'portrait_soft_blur.jpg', false, { originalUrl: dataUrl, meta: `Soft Blur • ${w}×${h} px` });
+    } else {
+      const out = document.createElement('canvas');
+      out.width = w; out.height = h;
+      const octx = out.getContext('2d');
+      octx.fillStyle = backdrop;
+      octx.fillRect(0, 0, w, h);
+      octx.drawImage(fgCanvas, 0, 0);
+      showResult(out.toDataURL('image/jpeg', 0.95), 'portrait_backdrop.jpg', false, { originalUrl: dataUrl, meta: `${w}×${h} px • JPG` });
+    }
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerText = origLabel; }
   }
 }
 

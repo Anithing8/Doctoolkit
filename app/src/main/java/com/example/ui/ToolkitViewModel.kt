@@ -116,7 +116,7 @@ data class WorkspaceFormState(
     val watermarkText: String = "FOR VERIFICATION ONLY",
     val watermarkOpacity: Float = 38f,
     val watermarkPlacement: WatermarkPlacement = WatermarkPlacement.DIAGONAL_TILE,
-    val watermarkColor: WatermarkColorOption = WatermarkColorOption.NAVY_INK,
+    val watermarkColor: WatermarkColorOption = WatermarkColorOption.CLARET_INK,
 
     // Format Converter
     val targetFormat: ImageFormatOption = ImageFormatOption.JPG,

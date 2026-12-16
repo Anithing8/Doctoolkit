@@ -4,8 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="description" content="Private portrait, document, PDF, and image tools that run completely on your device." />
-<meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#0d0f14" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#fbf9f6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#110f13" media="(prefers-color-scheme: dark)" />
 <title>Doc Toolkit</title>
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 
@@ -17,11 +17,12 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js" crossorigin="anonymous" defer></script>
 
 <script>
 const neutral = {
-  50: '#f8f7f4', 100: '#f1efea', 200: '#e6e4de', 300: '#d2cfc6', 400: '#98a0b2',
-  500: '#5a606b', 600: '#474d58', 700: '#353d50', 800: '#252b39', 900: '#151922', 950: '#0d0f14'
+  50: '#fbf9f6', 100: '#f3efea', 200: '#e9e3dc', 300: '#d5ccc3', 400: '#a89fa7',
+  500: '#665d63', 600: '#51494f', 700: '#3f3848', 800: '#2d2834', 900: '#1a171e', 950: '#110f13'
 };
 tailwind.config = {
   darkMode: 'class',
@@ -33,20 +34,20 @@ tailwind.config = {
       },
       colors: {
         white: '#ffffff',
-        copper: {
-          DEFAULT: '#b86b35',
-          dark: '#d99b66',
-          soft: '#fdf4ec',
-          badge: '#faebdc'
+        gold: {
+          DEFAULT: '#a8792e',
+          dark: '#e2b96f',
+          soft: '#fcf6ea',
+          badge: '#faf2e2'
         },
         gray: neutral,
         slate: neutral,
-        navy: {
-          50: '#edf2f8', 100: '#d6e3f2', 200: '#b5c4da', 300: '#7fa8e8', 400: '#5e8cd6',
-          500: '#375c8c', 600: '#1e3a5f', 700: '#172d4a', 800: '#132640', 900: '#0f1d31', 950: '#091324'
+        claret: {
+          50: '#f8ecef', 100: '#efd6df', 200: '#ebb3c6', 300: '#e58aa8', 400: '#cc5c82',
+          500: '#a13459', 600: '#7a1f3d', 700: '#631730', 800: '#521228', 900: '#3c0c1c', 950: '#2a0a16'
         },
         emerald: {
-          50: '#eaf5f0', 100: '#d1eadf', 400: '#4cc38a', 600: '#1e6b4b', 700: '#18573d'
+          50: '#eaf5f0', 100: '#d1eadf', 400: '#58c796', 600: '#246b4c', 700: '#1b553c'
         }
       }
     }
@@ -66,14 +67,14 @@ tailwind.config = {
         <div>
           <h1 class="font-display text-xl font-semibold tracking-tight leading-none">Doc Toolkit</h1>
           <span class="inline-flex items-center gap-1.5 text-[9.5px] font-semibold tracking-[0.14em] uppercase text-gray-500 dark:text-slate-400 mt-0.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#b86b35] dark:bg-[#d99b66]"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#a8792e] dark:bg-[#e2b96f]"></span>
             Private Studio
           </span>
         </div>
       </div>
 
-      <button id="themeToggle" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-gray-200 dark:border-slate-800 bg-gray-100 dark:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-gray-900 dark:text-slate-100 hover:border-navy-600 dark:hover:border-navy-300 transition-colors">
-        <i class="ph ph-moon text-sm text-[#b86b35] dark:text-[#d99b66]" id="themeIcon"></i>
+      <button id="themeToggle" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-gray-200 dark:border-slate-800 bg-gray-100 dark:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-gray-900 dark:text-slate-100 hover:border-claret-600 dark:hover:border-claret-300 transition-colors">
+        <i class="ph ph-moon text-sm text-[#a8792e] dark:text-[#e2b96f]" id="themeIcon"></i>
         <span id="themeText">Dark</span>
       </button>
     </header>
@@ -95,14 +96,14 @@ tailwind.config = {
       <div id="portraitSpotlight" class="spotlight-card rounded-2xl p-5 mb-5 cursor-pointer">
         <div class="relative z-10">
           <div class="flex items-center gap-2 mb-2.5">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-semibold tracking-widest uppercase bg-[#d99b66]/20 text-[#d99b66]">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-semibold tracking-widest uppercase bg-[#e2b96f]/20 text-[#e2b96f]">
               <i class="ph ph-user-focus text-xs"></i> Portrait Studio
             </span>
-            <span class="text-xs text-[#b5c4da]">On-device processing</span>
+            <span class="text-xs text-[#d9c3cc]">On-device processing</span>
           </div>
-          <h2 class="font-display text-2xl font-semibold text-[#f8f7f4] leading-snug">Clean human portrait cutouts</h2>
-          <p class="text-xs text-[#b5c4da] mt-1 max-w-xl">Remove photo backgrounds, feather hair edges, or swap to Studio White, Executive Slate, or Soft Blur — completely privately.</p>
-          <span class="inline-flex items-center gap-1.5 mt-4 px-3.5 py-2 rounded-xl bg-[#b86b35] dark:bg-[#d99b66] text-white dark:text-[#1a1109] text-xs font-semibold">
+          <h2 class="font-display text-2xl font-semibold text-[#fbf9f6] leading-snug">Clean human portrait cutouts</h2>
+          <p class="text-xs text-[#d9c3cc] mt-1 max-w-xl">Remove photo backgrounds with guided edge matting, decontaminate hair fringes, or swap to Studio White, Executive Slate, or Soft Blur — completely privately.</p>
+          <span class="inline-flex items-center gap-1.5 mt-4 px-3.5 py-2 rounded-xl bg-[#a8792e] dark:bg-[#e2b96f] text-white dark:text-[#221908] text-xs font-semibold">
             Remove Background <i class="ph ph-arrow-right text-sm"></i>
           </span>
         </div>
@@ -119,7 +120,7 @@ tailwind.config = {
           <h2 id="tabHeading" class="font-display text-2xl font-semibold tracking-tight">Portraits &amp; Identity</h2>
           <p id="tabSubtitle" class="text-xs text-gray-500 dark:text-slate-400 mt-0.5">Human background cutouts, passport sheets &amp; official IDs</p>
         </div>
-        <span id="toolCount" class="copper-badge text-xs px-3 py-1 rounded-full font-semibold shrink-0">6 Tools</span>
+        <span id="toolCount" class="gold-badge text-xs px-3 py-1 rounded-full font-semibold shrink-0">6 Tools</span>
       </div>
 
       <div id="toolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
@@ -129,10 +130,10 @@ tailwind.config = {
     <section id="workspaceView" class="hidden">
       <div class="max-w-2xl mx-auto">
         <div class="mb-4 flex items-center justify-between">
-          <button id="backBtn" type="button" class="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-600 dark:text-navy-300 hover:underline underline-offset-4">
+          <button id="backBtn" type="button" class="inline-flex items-center gap-1.5 text-sm font-semibold text-claret-600 dark:text-claret-300 hover:underline underline-offset-4">
             <i class="ph ph-arrow-left" aria-hidden="true"></i> Back to toolkit
           </button>
-          <button id="workspacePinBtn" type="button" class="inline-flex items-center gap-1 text-xs font-semibold text-gray-500 dark:text-slate-400 hover:text-[#b86b35] dark:hover:text-[#d99b66] transition-colors">
+          <button id="workspacePinBtn" type="button" class="inline-flex items-center gap-1 text-xs font-semibold text-gray-500 dark:text-slate-400 hover:text-[#a8792e] dark:hover:text-[#e2b96f] transition-colors">
             <i class="ph ph-bookmark-simple text-base" id="workspacePinIcon"></i>
             <span id="workspacePinLabel">Bookmark</span>
           </button>
@@ -140,8 +141,8 @@ tailwind.config = {
 
         <div class="studio-panel rounded-2xl p-5">
           <div class="flex items-center gap-3.5 mb-2">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-navy-50 dark:bg-[#1b283d]">
-              <span id="toolIcon" class="text-2xl text-navy-600 dark:text-navy-300"></span>
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-claret-50 dark:bg-[#311924]">
+              <span id="toolIcon" class="text-2xl text-claret-600 dark:text-claret-300"></span>
             </div>
             <div>
               <h3 id="toolTitle" class="font-display text-xl font-semibold leading-tight">Tool Title</h3>
@@ -160,13 +161,13 @@ tailwind.config = {
             </div>
             <div id="compareToggleWrap" class="mb-3 hidden">
               <div class="inline-flex rounded-lg border border-gray-200 dark:border-slate-800 p-0.5 bg-gray-50 dark:bg-slate-950 text-xs font-semibold gap-0.5">
-                <button type="button" id="showSplitBtn" class="px-3 py-1 rounded-md bg-navy-600 dark:bg-navy-300 text-white dark:text-navy-950">Split Wipe</button>
+                <button type="button" id="showSplitBtn" class="px-3 py-1 rounded-md bg-claret-600 dark:bg-claret-300 text-white dark:text-claret-950">Split Wipe</button>
                 <button type="button" id="showResultBtn" class="px-3 py-1 rounded-md text-gray-500 dark:text-slate-400">Result</button>
                 <button type="button" id="showOriginalBtn" class="px-3 py-1 rounded-md text-gray-500 dark:text-slate-400">Original</button>
               </div>
             </div>
             <div id="previewContainer" class="min-h-40 max-h-72 overflow-hidden rounded-xl flex items-center justify-center studio-input p-2 mb-4"></div>
-            <a id="downloadBtn" href="#" download="processed_file" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy-600 hover:bg-navy-700 dark:bg-navy-300 dark:hover:bg-navy-200 text-white dark:text-navy-950 font-semibold text-sm py-3 px-4 transition-colors">
+            <a id="downloadBtn" href="#" download="processed_file" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-claret-600 hover:bg-claret-700 dark:bg-claret-300 dark:hover:bg-claret-200 text-white dark:text-claret-950 font-semibold text-sm py-3 px-4 transition-colors">
               <i class="ph ph-download-simple text-base" aria-hidden="true"></i> Save to Device
             </a>
           </div>

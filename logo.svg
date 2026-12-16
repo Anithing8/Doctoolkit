@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512" role="img" aria-label="Doc Toolkit logo">
-  <rect width="128" height="128" rx="28" fill="#0D0F14"/>
-  <path d="M36 22H78L100 44V98a8 8 0 0 1-8 8H36a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8Z" fill="#1E3A5F"/>
-  <path d="M78 22V38a6 6 0 0 0 6 6H100Z" fill="#132640"/>
-  <rect x="42" y="54" width="44" height="6" rx="3" fill="#F8F7F4"/>
-  <rect x="38" y="68" width="52" height="13" rx="4" fill="#D99B66"/>
-  <rect x="44" y="71.5" width="32" height="6" rx="3" fill="#0D0F14"/>
-  <rect x="42" y="89" width="28" height="6" rx="3" fill="#F8F7F4" opacity="0.88"/>
+  <rect width="128" height="128" rx="28" fill="#2B121D"/>
+  <path d="M36 22H78L100 44V98a8 8 0 0 1-8 8H36a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8Z" fill="#7A1F3D"/>
+  <path d="M78 22V38a6 6 0 0 0 6 6H100Z" fill="#521228"/>
+  <rect x="42" y="54" width="44" height="6" rx="3" fill="#FBF9F6"/>
+  <rect x="38" y="68" width="52" height="13" rx="4" fill="#E2B96F"/>
+  <rect x="44" y="71.5" width="32" height="6" rx="3" fill="#2B121D"/>
+  <rect x="42" y="89" width="28" height="6" rx="3" fill="#FBF9F6" opacity="0.88"/>
 </svg>

@@ -4,56 +4,56 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
-// Light Palette — Warm Alabaster Atelier, Deep Prussian Navy & Burnished Copper
-val AlabasterCanvasLight = Color(0xFFF8F7F4)
-val PureSurfaceLight = Color(0xFFFFFFFF)
-val LimestoneTintLight = Color(0xFFF1EFEA)
-val HairlineLight = Color(0xFFE6E4DE)
-val HairlineStrongLight = Color(0xFFD2CFC6)
-val ObsidianInkLight = Color(0xFF14161A)
-val GraphiteMutedLight = Color(0xFF5A606B)
+// Light Palette — Warm Porcelain Stone, Deep Claret Burgundy & Champagne Gold
+val PorcelainCanvasLight = Color(0xFFFBF9F6)
+val GallerySurfaceLight = Color(0xFFFFFFFF)
+val CashmereTintLight = Color(0xFFF3EFEA)
+val HairlineLight = Color(0xFFE8E2DA)
+val HairlineStrongLight = Color(0xFFD6CEC3)
+val VelvetInkLight = Color(0xFF1C1819)
+val TaupeMutedLight = Color(0xFF635B5E)
 
-val PrussianPrimaryLight = Color(0xFF1E3A5F)
-val PrussianDeepLight = Color(0xFF132640)
-val SapphireWashLight = Color(0xFFEDF2F8)
+val ClaretPrimaryLight = Color(0xFF7A1F3D)
+val ClaretDeepLight = Color(0xFF4E1125)
+val BlushWashLight = Color(0xFFF8ECEF)
 val OnPrimaryLight = Color(0xFFFFFFFF)
 
-val CopperAccentLight = Color(0xFFB86B35)
-val OnCopperLight = Color(0xFFFFFFFF)
-val CopperSoftBgLight = Color(0xFFFDF4EC)
-val CopperBadgeBgLight = Color(0xFFFAEBDC)
-val CopperBadgeTextLight = Color(0xFF8C4C1F)
-val CopperBadgeBorderLight = Color(0xFFECCEB3)
+val ChampagneAccentLight = Color(0xFFA8792E)
+val OnChampagneLight = Color(0xFFFFFFFF)
+val ChampagneSoftBgLight = Color(0xFFFBF5E8)
+val ChampagneBadgeBgLight = Color(0xFFF6E9CE)
+val ChampagneBadgeTextLight = Color(0xFF755117)
+val ChampagneBadgeBorderLight = Color(0xFFE7CE9C)
 
-val SuccessLight = Color(0xFF1E6B4B)
-val SuccessContainerLight = Color(0xFFEAF5F0)
+val SuccessLight = Color(0xFF216E50)
+val SuccessContainerLight = Color(0xFFEAF6F0)
 val ErrorLight = Color(0xFFB42318)
 val ErrorContainerLight = Color(0xFFFEF3F2)
 
-// Dark Palette — Midnight Obsidian, Brushed Slate, Ice-Sapphire & Champagne Copper
-val ObsidianCanvasDark = Color(0xFF0D0F14)
-val CarbonSurfaceDark = Color(0xFF151922)
-val SlateTintDark = Color(0xFF1E2330)
-val HairlineDark = Color(0xFF252B39)
-val HairlineStrongDark = Color(0xFF353D50)
-val AlabasterInkDark = Color(0xFFF2F3F6)
-val SilverMutedDark = Color(0xFF98A0B2)
+// Dark Palette — Deep Velvet Charcoal, Smoked Plum-Slate, Rose-Claret & Champagne Gold
+val VelvetCanvasDark = Color(0xFF110F13)
+val SmokedSurfaceDark = Color(0xFF1A171E)
+val AubergineTintDark = Color(0xFF24202A)
+val HairlineDark = Color(0xFF2D2834)
+val HairlineStrongDark = Color(0xFF40394A)
+val PearlInkDark = Color(0xFFF5F2F4)
+val LavenderMutedDark = Color(0xFFA69EA8)
 
-val SapphirePrimaryDark = Color(0xFF7FA8E8)
-val SapphireWashDark = Color(0xFF1B283D)
-val OnPrimaryDark = Color(0xFF091324)
+val RoseClaretPrimaryDark = Color(0xFFE58AA8)
+val RoseWashDark = Color(0xFF311924)
+val OnPrimaryDark = Color(0xFF260713)
 
-val CopperAccentDark = Color(0xFFD99B66)
-val OnCopperDark = Color(0xFF1A1109)
-val CopperSoftBgDark = Color(0xFF261E17)
-val CopperBadgeBgDark = Color(0xFF322419)
-val CopperBadgeTextDark = Color(0xFFF0C39A)
-val CopperBadgeBorderDark = Color(0xFF5B402B)
+val ChampagneAccentDark = Color(0xFFE2B96F)
+val OnChampagneDark = Color(0xFF201607)
+val ChampagneSoftBgDark = Color(0xFF2B2316)
+val ChampagneBadgeBgDark = Color(0xFF352A18)
+val ChampagneBadgeTextDark = Color(0xFFF2D297)
+val ChampagneBadgeBorderDark = Color(0xFF614C29)
 
-val SuccessDark = Color(0xFF4CC38A)
-val SuccessContainerDark = Color(0xFF132C21)
+val SuccessDark = Color(0xFF4FD19A)
+val SuccessContainerDark = Color(0xFF132E23)
 val ErrorDark = Color(0xFFF97066)
-val ErrorContainerDark = Color(0xFF3A1616)
+val ErrorContainerDark = Color(0xFF3B1618)
 
 @Immutable
 data class DocToolkitExtendedColors(
@@ -76,41 +76,41 @@ data class DocToolkitExtendedColors(
 )
 
 val LightExtendedColors = DocToolkitExtendedColors(
-    accent = CopperAccentLight,
-    onAccent = OnCopperLight,
-    accentSoftBg = CopperSoftBgLight,
+    accent = ChampagneAccentLight,
+    onAccent = OnChampagneLight,
+    accentSoftBg = ChampagneSoftBgLight,
     success = SuccessLight,
     successContainer = SuccessContainerLight,
-    tabActiveBg = SapphireWashLight,
+    tabActiveBg = BlushWashLight,
     borderSubtle = HairlineLight,
     borderStrong = HairlineStrongLight,
-    badgeBg = CopperBadgeBgLight,
-    badgeText = CopperBadgeTextLight,
-    badgeBorder = CopperBadgeBorderLight,
-    heroGradientStart = Color(0xFFEEF2F8),
-    heroGradientEnd = AlabasterCanvasLight,
-    spotlightSurface = Color(0xFF17273E),
-    spotlightOnSurface = Color(0xFFF8F7F4),
-    spotlightMuted = Color(0xFFB5C4DA)
+    badgeBg = ChampagneBadgeBgLight,
+    badgeText = ChampagneBadgeTextLight,
+    badgeBorder = ChampagneBadgeBorderLight,
+    heroGradientStart = Color(0xFFF7EEF0),
+    heroGradientEnd = PorcelainCanvasLight,
+    spotlightSurface = Color(0xFF2B121D),
+    spotlightOnSurface = Color(0xFFFBF9F6),
+    spotlightMuted = Color(0xFFD4BEC7)
 )
 
 val DarkExtendedColors = DocToolkitExtendedColors(
-    accent = CopperAccentDark,
-    onAccent = OnCopperDark,
-    accentSoftBg = CopperSoftBgDark,
+    accent = ChampagneAccentDark,
+    onAccent = OnChampagneDark,
+    accentSoftBg = ChampagneSoftBgDark,
     success = SuccessDark,
     successContainer = SuccessContainerDark,
-    tabActiveBg = SapphireWashDark,
+    tabActiveBg = RoseWashDark,
     borderSubtle = HairlineDark,
     borderStrong = HairlineStrongDark,
-    badgeBg = CopperBadgeBgDark,
-    badgeText = CopperBadgeTextDark,
-    badgeBorder = CopperBadgeBorderDark,
-    heroGradientStart = Color(0xFF151C2B),
-    heroGradientEnd = ObsidianCanvasDark,
-    spotlightSurface = Color(0xFF1A2233),
-    spotlightOnSurface = Color(0xFFF2F3F6),
-    spotlightMuted = Color(0xFFA2AEC4)
+    badgeBg = ChampagneBadgeBgDark,
+    badgeText = ChampagneBadgeTextDark,
+    badgeBorder = ChampagneBadgeBorderDark,
+    heroGradientStart = Color(0xFF1E141C),
+    heroGradientEnd = VelvetCanvasDark,
+    spotlightSurface = Color(0xFF24141D),
+    spotlightOnSurface = Color(0xFFF5F2F4),
+    spotlightMuted = Color(0xFFC7B2BC)
 )
 
 val LocalDocToolkitColors = staticCompositionLocalOf { LightExtendedColors }

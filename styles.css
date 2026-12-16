@@ -1,51 +1,51 @@
 /* Doc Toolkit — styles.css
-   Palette: Warm Alabaster, Deep Prussian Navy & Burnished Copper (Light)
-   and Midnight Obsidian, Carbon Slate, Ice-Sapphire & Champagne Copper (Dark). */
+   Palette: Warm Porcelain Stone, Deep Claret Burgundy & Antique Champagne Gold (Light)
+   and Midnight Velvet Charcoal, Luminous Rose-Claret & Champagne Gold (Dark). */
 
 :root {
-  --canvas: #f8f7f4;
+  --canvas: #fbf9f6;
   --surface: #ffffff;
-  --surface-tint: #f1efea;
-  --line: #e6e4de;
-  --line-strong: #d2cfc6;
-  --ink: #14161a;
-  --muted: #5a606b;
-  --primary: #1e3a5f;
-  --primary-soft: #edf2f8;
+  --surface-tint: #f3efea;
+  --line: #e9e3dc;
+  --line-strong: #d5ccc3;
+  --ink: #1c171b;
+  --muted: #665d63;
+  --primary: #7a1f3d;
+  --primary-soft: #f8ecef;
   --on-primary: #ffffff;
-  --accent: #b86b35;
+  --accent: #a8792e;
   --on-accent: #ffffff;
-  --badge-bg: #faebdc;
-  --badge-text: #8c4c1f;
-  --badge-border: #ecceb3;
-  --spotlight-bg: #17273e;
-  --spotlight-ink: #f8f7f4;
-  --spotlight-muted: #b5c4da;
-  --hero-start: #eef2f8;
+  --badge-bg: #faf2e2;
+  --badge-text: #7d571b;
+  --badge-border: #ead5ad;
+  --spotlight-bg: #2b121d;
+  --spotlight-ink: #fbf9f6;
+  --spotlight-muted: #d9c3cc;
+  --hero-start: #f6eef0;
   color-scheme: light;
   accent-color: var(--primary);
 }
 
 .dark {
-  --canvas: #0d0f14;
-  --surface: #151922;
-  --surface-tint: #1e2330;
-  --line: #252b39;
-  --line-strong: #353d50;
-  --ink: #f2f3f6;
-  --muted: #98a0b2;
-  --primary: #7fa8e8;
-  --primary-soft: #1b283d;
-  --on-primary: #091324;
-  --accent: #d99b66;
-  --on-accent: #1a1109;
-  --badge-bg: #322419;
-  --badge-text: #f0c39a;
-  --badge-border: #5b402b;
-  --spotlight-bg: #1a2233;
-  --spotlight-ink: #f2f3f6;
-  --spotlight-muted: #a2aec4;
-  --hero-start: #151c2b;
+  --canvas: #110f13;
+  --surface: #1a171e;
+  --surface-tint: #24202a;
+  --line: #2d2834;
+  --line-strong: #3f3848;
+  --ink: #f5f2f4;
+  --muted: #a89fa7;
+  --primary: #e58aa8;
+  --primary-soft: #311924;
+  --on-primary: #2a0a16;
+  --accent: #e2b96f;
+  --on-accent: #221908;
+  --badge-bg: #2e2415;
+  --badge-text: #f1d49c;
+  --badge-border: #5a4626;
+  --spotlight-bg: #24141d;
+  --spotlight-ink: #f5f2f4;
+  --spotlight-muted: #ccb5c0;
+  --hero-start: #1d141b;
   color-scheme: dark;
 }
 
@@ -94,7 +94,7 @@ body {
   box-shadow: 0 0 0 1px var(--primary);
 }
 
-.copper-badge {
+.gold-badge {
   background-color: var(--badge-bg);
   color: var(--badge-text);
   border: 1px solid var(--badge-border);
@@ -116,7 +116,7 @@ body {
   width: 240px;
   height: 240px;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgba(217, 155, 102, 0.22) 0%, rgba(217, 155, 102, 0) 70%);
+  background: radial-gradient(circle, rgba(226, 185, 111, 0.22) 0%, rgba(226, 185, 111, 0) 70%);
   pointer-events: none;
 }
 
@@ -134,13 +134,13 @@ body {
 
 .checker-bg {
   background-image:
-    linear-gradient(45deg, #d5d2cb 25%, transparent 25%),
-    linear-gradient(-45deg, #d5d2cb 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #d5d2cb 75%),
-    linear-gradient(-45deg, transparent 75%, #d5d2cb 75%);
+    linear-gradient(45deg, #d7d1cc 25%, transparent 25%),
+    linear-gradient(-45deg, #d7d1cc 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #d7d1cc 75%),
+    linear-gradient(-45deg, transparent 75%, #d7d1cc 75%);
   background-size: 16px 16px;
   background-position: 0 0, 0 8px, 8px -8px, -8px 0;
-  background-color: #eceae6;
+  background-color: #eee9e4;
 }
 
 .bottom-bar {
