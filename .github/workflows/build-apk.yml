@@ -5,6 +5,9 @@ on:
   push:
     branches: [ main, master ]
 
+permissions:
+  contents: write
+
 concurrency:
   group: build-apk-${{ github.ref }}
   cancel-in-progress: true
@@ -62,14 +65,34 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build debug APK
+      - name: Build debug APKs (one per CPU type)
         run: |
           chmod +x gradlew
           ./gradlew :app:assembleDebug --no-daemon --stacktrace
 
-      - name: Upload debug APK
+      - name: List APKs
+        run: ls -lh app/build/outputs/apk/debug/*.apk
+
+      - name: Upload APKs as workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: DocToolkit-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: DocToolkit-APKs
+          path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Doc Toolkit build ${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          make_latest: true
+          fail_on_unmatched_files: true
+          files: app/build/outputs/apk/debug/*.apk
+          body: |
+            Doc Toolkit APKs, one per CPU type.
+
+            **Which file do I install?**
+            - `app-arm64-v8a-debug.apk` — almost all phones from the last several years. Pick this one.
+            - `app-armeabi-v7a-debug.apk` — older 32-bit ARM phones.
+            - `app-x86_64-debug.apk` / `app-x86-debug.apk` — emulators and some Chromebooks.

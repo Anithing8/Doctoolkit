@@ -46,6 +46,17 @@ android {
     buildFeatures {
         compose = true
     }
+
+    // One APK per CPU type instead of a single universal APK that carries
+    // every native library (ML Kit) for every architecture.
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
+            isUniversalApk = false
+        }
+    }
 }
 
 dependencies {
