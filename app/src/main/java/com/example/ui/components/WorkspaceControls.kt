@@ -681,7 +681,7 @@ fun BackdropSwatchPicker(
                                     tint = if (option == BgBackdropOption.EXECUTIVE_SLATE) {
                                         Color.White
                                     } else {
-                                        ext.spotlightSurface
+                                        ext.scrim
                                     },
                                     modifier = Modifier.size(13.dp)
                                 )
@@ -777,8 +777,8 @@ fun CheckerboardCanvas(
     squarePx: Float = 20f
 ) {
     Canvas(modifier = modifier) {
-        val light = Color(0xFFECEAE6)
-        val dark = Color(0xFFD5D2CB)
+        val light = Color(0xFFECEEF0)
+        val dark = Color(0xFFD3D7DB)
         val cols = (size.width / squarePx).toInt() + 1
         val rows = (size.height / squarePx).toInt() + 1
         for (r in 0 until rows) {
@@ -895,7 +895,7 @@ private fun InteractiveBeforeAfterFrame(
         // Corner labels
         Surface(
             shape = RoundedCornerShape(6.dp),
-            color = ext.spotlightSurface.copy(alpha = 0.80f),
+            color = ext.scrim.copy(alpha = 0.80f),
             modifier = Modifier
                 .align(Alignment.TopStart)
                 .padding(10.dp)
@@ -903,7 +903,7 @@ private fun InteractiveBeforeAfterFrame(
             Text(
                 text = "BEFORE",
                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp),
-                color = ext.spotlightOnSurface,
+                color = ext.onScrim,
                 modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
             )
         }

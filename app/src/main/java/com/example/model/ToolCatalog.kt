@@ -185,7 +185,7 @@ enum class WatermarkPlacement(val label: String) {
 }
 
 enum class WatermarkColorOption(val label: String, val colorInt: Int) {
-    CLARET_INK("Deep Claret", android.graphics.Color.parseColor("#7A1F3D")),
+    SPRUCE_INK("Deep Spruce", android.graphics.Color.parseColor("#0F5C55")),
     CHARCOAL("Charcoal", android.graphics.Color.parseColor("#1C1819")),
     WHITE("Pure White", android.graphics.Color.WHITE),
     CRIMSON("Stamp Red", android.graphics.Color.parseColor("#B42318"))

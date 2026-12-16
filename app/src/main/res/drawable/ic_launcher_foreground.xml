@@ -1,8 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item
-        android:width="66dp"
-        android:height="66dp"
-        android:drawable="@drawable/doctoolkit_claret_icon_1797394491017"
-        android:gravity="center" />
-</layer-list>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M40,27H62L74,39V75A6,6 0 0,1 68,81H40A6,6 0 0,1 34,75V33A6,6 0 0,1 40,27Z" />
+    <path
+        android:fillColor="#B8D6D1"
+        android:pathData="M62,27V35A4,4 0 0,0 66,39H74Z" />
+    <path
+        android:fillColor="#0F5C55"
+        android:pathData="M43,46H65A1.75,1.75 0 0,1 65,49.5H43A1.75,1.75 0 0,1 43,46Z" />
+    <path
+        android:fillColor="#0F5C55"
+        android:pathData="M43,55H65A1.75,1.75 0 0,1 65,58.5H43A1.75,1.75 0 0,1 43,55Z" />
+    <path
+        android:fillColor="#0F5C55"
+        android:fillAlpha="0.5"
+        android:pathData="M43,64H58A1.75,1.75 0 0,1 58,67.5H43A1.75,1.75 0 0,1 43,64Z" />
+</vector>

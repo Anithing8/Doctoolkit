@@ -1,51 +1,51 @@
 /* Doc Toolkit — styles.css
-   Palette: Warm Porcelain Stone, Deep Claret Burgundy & Antique Champagne Gold (Light)
-   and Midnight Velvet Charcoal, Luminous Rose-Claret & Champagne Gold (Dark). */
+   Palette: cool paper, graphite ink and deep spruce (light);
+   graphite and soft mint (dark). Matches the native Android app. */
 
 :root {
-  --canvas: #fbf9f6;
+  --canvas: #f6f7f8;
   --surface: #ffffff;
-  --surface-tint: #f3efea;
-  --line: #e9e3dc;
-  --line-strong: #d5ccc3;
-  --ink: #1c171b;
-  --muted: #665d63;
-  --primary: #7a1f3d;
-  --primary-soft: #f8ecef;
+  --surface-tint: #eff1f3;
+  --line: #e2e5e9;
+  --line-strong: #c9ced5;
+  --ink: #14181f;
+  --muted: #5a6470;
+  --primary: #0f5c55;
+  --primary-soft: #e2f0ee;
   --on-primary: #ffffff;
-  --accent: #a8792e;
+  --accent: #946b1e;
   --on-accent: #ffffff;
-  --badge-bg: #faf2e2;
-  --badge-text: #7d571b;
-  --badge-border: #ead5ad;
-  --spotlight-bg: #2b121d;
-  --spotlight-ink: #fbf9f6;
-  --spotlight-muted: #d9c3cc;
-  --hero-start: #f6eef0;
+  --badge-bg: #f8f1e2;
+  --badge-text: #6b4c12;
+  --badge-border: #e6d3a8;
+  --spotlight-bg: #14181f;
+  --spotlight-ink: #ffffff;
+  --spotlight-muted: #c4cbd3;
+  --hero-start: #f6f7f8;
   color-scheme: light;
   accent-color: var(--primary);
 }
 
 .dark {
-  --canvas: #110f13;
-  --surface: #1a171e;
-  --surface-tint: #24202a;
-  --line: #2d2834;
-  --line-strong: #3f3848;
-  --ink: #f5f2f4;
-  --muted: #a89fa7;
-  --primary: #e58aa8;
-  --primary-soft: #311924;
-  --on-primary: #2a0a16;
-  --accent: #e2b96f;
-  --on-accent: #221908;
-  --badge-bg: #2e2415;
-  --badge-text: #f1d49c;
-  --badge-border: #5a4626;
-  --spotlight-bg: #24141d;
-  --spotlight-ink: #f5f2f4;
-  --spotlight-muted: #ccb5c0;
-  --hero-start: #1d141b;
+  --canvas: #0e1113;
+  --surface: #161a1d;
+  --surface-tint: #1f2428;
+  --line: #262c31;
+  --line-strong: #38414a;
+  --ink: #eceff1;
+  --muted: #9ba5ae;
+  --primary: #63c6b7;
+  --primary-soft: #12332f;
+  --on-primary: #04201c;
+  --accent: #e0b565;
+  --on-accent: #201607;
+  --badge-bg: #2a2314;
+  --badge-text: #f0d49a;
+  --badge-border: #5e4a25;
+  --spotlight-bg: #05070a;
+  --spotlight-ink: #eceff1;
+  --spotlight-muted: #9ba5ae;
+  --hero-start: #0e1113;
   color-scheme: dark;
 }
 
@@ -63,7 +63,9 @@ body {
 .font-display,
 #toolsGrid h3,
 #toolsGrid h4 {
-  font-family: Newsreader, Georgia, "Times New Roman", serif;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   font-optical-sizing: auto;
 }
 

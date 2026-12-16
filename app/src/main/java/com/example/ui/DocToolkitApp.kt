@@ -17,15 +17,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.example.model.ToolCatalog
 import com.example.model.ToolId
 import com.example.ui.components.DocToolkitBottomBar
 import com.example.ui.components.DocToolkitNavigationRail
-import com.example.ui.components.DocToolkitTopBar
 import com.example.ui.screens.DashboardScreen
 import com.example.ui.screens.WorkspaceScreen
 import kotlinx.serialization.Serializable
@@ -50,6 +51,8 @@ fun DocToolkitApp(
     val snackbarMessage by viewModel.snackbarMessage.collectAsStateWithLifecycle()
 
     val navController = rememberNavController()
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val onDashboard = backStackEntry?.destination?.hasRoute<WorkspaceRoute>() != true
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(snackbarMessage) {
@@ -66,14 +69,8 @@ fun DocToolkitApp(
             containerColor = MaterialTheme.colorScheme.background,
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
             snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
-            topBar = {
-                DocToolkitTopBar(
-                    isDarkMode = isDarkMode,
-                    onToggleTheme = viewModel::toggleTheme
-                )
-            },
             bottomBar = {
-                if (!useNavigationRail) {
+                if (!useNavigationRail && onDashboard) {
                     DocToolkitBottomBar(
                         selectedCategory = selectedCategory,
                         onSelectCategory = { category ->
@@ -89,7 +86,7 @@ fun DocToolkitApp(
                     .fillMaxSize()
                     .padding(innerPadding)
             ) {
-                if (useNavigationRail) {
+                if (useNavigationRail && onDashboard) {
                     DocToolkitNavigationRail(
                         selectedCategory = selectedCategory,
                         onSelectCategory = { category ->
@@ -110,6 +107,8 @@ fun DocToolkitApp(
                                 searchQuery = searchQuery,
                                 favoriteToolIds = favoriteToolIds,
                                 recentToolIds = recentToolIds,
+                                isDarkMode = isDarkMode,
+                                onToggleTheme = viewModel::toggleTheme,
                                 onSearchQueryChange = viewModel::updateSearchQuery,
                                 onToolClick = { toolId ->
                                     viewModel.openToolWorkspace(toolId)

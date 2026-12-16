@@ -15,9 +15,13 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -148,38 +152,35 @@ fun WorkspaceScreen(
     ) {
         Column(
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxHeight()
                 .widthIn(max = 680.dp)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 14.dp)
+                .fillMaxWidth()
+                .imePadding()
         ) {
+            // Top bar: back, breadcrumb, bookmark
             Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .statusBarsPadding()
+                    .padding(start = 4.dp, end = 4.dp, top = 4.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Row(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
-                        .clickable(onClick = onBack)
-                        .padding(horizontal = 4.dp, vertical = 8.dp)
-                        .testTag("back_to_toolkit_button"),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                IconButton(
+                    onClick = onBack,
+                    modifier = Modifier.testTag("back_to_toolkit_button")
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
                         contentDescription = stringResource(R.string.back_to_toolkit),
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Text(
-                        text = stringResource(R.string.back_to_toolkit),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.primary
+                        tint = MaterialTheme.colorScheme.onSurface
                     )
                 }
-
+                Text(
+                    text = tool.category.shortLabel,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f)
+                )
                 IconButton(
                     onClick = onToggleFavorite,
                     modifier = Modifier.testTag("workspace_pin_button")
@@ -192,92 +193,121 @@ fun WorkspaceScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(6.dp))
-
-            Surface(
-                shape = RoundedCornerShape(18.dp),
-                color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(1.dp, ext.borderSubtle),
-                modifier = Modifier.fillMaxWidth()
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 20.dp)
             ) {
-                Column(modifier = Modifier.padding(18.dp)) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        Surface(
-                            shape = RoundedCornerShape(12.dp),
-                            color = MaterialTheme.colorScheme.primaryContainer,
-                            modifier = Modifier.size(48.dp)
-                        ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Icon(
-                                    imageVector = tool.icon,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(24.dp)
+                // Editorial header
+                Spacer(modifier = Modifier.height(8.dp))
+                Surface(
+                    shape = RoundedCornerShape(13.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    modifier = Modifier.size(48.dp)
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(
+                            imageVector = tool.icon,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(16.dp))
+                Text(
+                    text = tool.name,
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+                Text(
+                    text = tool.description,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+                Spacer(modifier = Modifier.height(20.dp))
+
+                // Form
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, ext.borderSubtle),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(modifier = Modifier.padding(18.dp)) {
+                        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                            ToolFormBody(
+                                toolId = tool.id,
+                                state = formState,
+                                hasResult = activeOutput != null,
+                                onLaunchImagePicker = {
+                                    pickSingleImage.launch(
+                                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                                    )
+                                },
+                                onLaunchSecondaryImagePicker = {
+                                    pickSecondaryImage.launch(
+                                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                                    )
+                                },
+                                onLaunchMultiImagePicker = {
+                                    pickMultipleImages.launch(
+                                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                                    )
+                                },
+                                onLaunchPdfPicker = {
+                                    pickSinglePdf.launch(arrayOf("application/pdf"))
+                                },
+                                onLaunchMultiPdfPicker = {
+                                    pickMultiplePdfs.launch(arrayOf("application/pdf"))
+                                },
+                                onMoveMultiFile = onMoveMultiFile,
+                                onRemoveMultiFile = onRemoveMultiFile,
+                                onUpdateForm = onUpdateForm,
+                                onUpdateResizeWidth = onUpdateResizeWidth,
+                                onUpdateResizeHeight = onUpdateResizeHeight
+                            )
+                        }
+
+                        AnimatedVisibility(visible = activeOutput != null) {
+                            if (activeOutput != null) {
+                                OutputResultCard(
+                                    output = activeOutput,
+                                    onSaveToDevice = { saveDocumentLauncher.launch(activeOutput.fileName) },
+                                    onShare = {
+                                        onCreateShareIntent()?.let { shareIntent ->
+                                            context.startActivity(
+                                                Intent.createChooser(shareIntent, "Share ${activeOutput.fileName}")
+                                            )
+                                        }
+                                    }
                                 )
                             }
                         }
-
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = tool.name,
-                                style = MaterialTheme.typography.headlineSmall,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                            Text(
-                                text = tool.description,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(top = 2.dp)
-                            )
-                        }
                     }
+                }
 
-                    HorizontalDivider(
-                        thickness = 1.dp,
-                        color = ext.borderSubtle,
-                        modifier = Modifier.padding(vertical = 18.dp)
-                    )
+                Spacer(modifier = Modifier.height(24.dp))
+            }
 
-                    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                        ToolFormBody(
-                            toolId = tool.id,
-                            state = formState,
-                            hasResult = activeOutput != null,
-                            onLaunchImagePicker = {
-                                pickSingleImage.launch(
-                                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                                )
-                            },
-                            onLaunchSecondaryImagePicker = {
-                                pickSecondaryImage.launch(
-                                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                                )
-                            },
-                            onLaunchMultiImagePicker = {
-                                pickMultipleImages.launch(
-                                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                                )
-                            },
-                            onLaunchPdfPicker = {
-                                pickSinglePdf.launch(arrayOf("application/pdf"))
-                            },
-                            onLaunchMultiPdfPicker = {
-                                pickMultiplePdfs.launch(arrayOf("application/pdf"))
-                            },
-                            onMoveMultiFile = onMoveMultiFile,
-                            onRemoveMultiFile = onRemoveMultiFile,
-                            onUpdateForm = onUpdateForm,
-                            onUpdateResizeWidth = onUpdateResizeWidth,
-                            onUpdateResizeHeight = onUpdateResizeHeight
-                        )
-
+            // Pinned action bar
+            Surface(
+                color = MaterialTheme.colorScheme.surface,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(modifier = Modifier.navigationBarsPadding()) {
+                    HorizontalDivider(thickness = 1.dp, color = ext.borderSubtle)
+                    Column(
+                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
                         AnimatedVisibility(visible = processingState is ProcessingState.Error) {
                             val errMsg = (processingState as? ProcessingState.Error)?.message.orEmpty()
                             Surface(
-                                shape = RoundedCornerShape(12.dp),
+                                shape = RoundedCornerShape(10.dp),
                                 color = MaterialTheme.colorScheme.errorContainer,
                                 modifier = Modifier.fillMaxWidth()
                             ) {
@@ -307,11 +337,13 @@ fun WorkspaceScreen(
                             shape = RoundedCornerShape(12.dp),
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = MaterialTheme.colorScheme.primary,
-                                contentColor = MaterialTheme.colorScheme.onPrimary
+                                contentColor = MaterialTheme.colorScheme.onPrimary,
+                                disabledContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.7f),
+                                disabledContentColor = MaterialTheme.colorScheme.onPrimary
                             ),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(50.dp)
+                                .height(52.dp)
                                 .testTag("process_action_button")
                         ) {
                             if (isRunning) {
@@ -333,26 +365,8 @@ fun WorkspaceScreen(
                             }
                         }
                     }
-
-                    AnimatedVisibility(visible = activeOutput != null) {
-                        if (activeOutput != null) {
-                            OutputResultCard(
-                                output = activeOutput,
-                                onSaveToDevice = { saveDocumentLauncher.launch(activeOutput.fileName) },
-                                onShare = {
-                                    onCreateShareIntent()?.let { shareIntent ->
-                                        context.startActivity(
-                                            Intent.createChooser(shareIntent, "Share ${activeOutput.fileName}")
-                                        )
-                                    }
-                                }
-                            )
-                        }
-                    }
                 }
             }
-
-            Spacer(modifier = Modifier.height(24.dp))
         }
     }
 }

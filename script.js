@@ -219,7 +219,7 @@ function renderDashboard(filterQuery = '') {
     card.className = 'p-4 flex items-center justify-between gap-3 group';
     card.innerHTML = `
       <div class="flex items-start gap-3 min-w-0">
-        <div class="w-11 h-11 shrink-0 rounded-xl bg-claret-50 dark:bg-[#311924] flex items-center justify-center text-xl text-claret-600 dark:text-claret-300">
+        <div class="w-11 h-11 shrink-0 rounded-xl bg-claret-50 dark:bg-[#12332f] flex items-center justify-center text-xl text-claret-600 dark:text-claret-300">
           ${tool.icon}
         </div>
         <div class="min-w-0">
@@ -388,7 +388,7 @@ function renderToolForm(tool) {
       <div><label class="${labelClass}">Watermark Text</label><input type="text" id="wmText" value="FOR VERIFICATION ONLY" class="${inputClass}" /></div>
       <div class="grid grid-cols-2 gap-3">
         <div><label class="${labelClass}">Placement</label><select id="wmPlace" class="${inputClass}"><option value="tile">Diagonal Pattern</option><option value="center">Centered</option><option value="corner">Bottom Right</option></select></div>
-        <div><label class="${labelClass}">Ink Color</label><select id="wmColor" class="${inputClass}"><option value="#7a1f3d">Deep Claret</option><option value="#1c171b">Charcoal</option><option value="#ffffff">Pure White</option><option value="#b42318">Stamp Red</option></select></div>
+        <div><label class="${labelClass}">Ink Color</label><select id="wmColor" class="${inputClass}"><option value="#0f5c55">Deep Spruce</option><option value="#1c171b">Charcoal</option><option value="#ffffff">Pure White</option><option value="#b42318">Stamp Red</option></select></div>
       </div>
       <div><label class="${labelClass}">Opacity</label><input type="range" id="wmAlpha" min="15" max="85" value="38" class="w-full" /></div>
       <button onclick="processWatermark()" class="${btnClass}">Apply Watermark</button>`;
