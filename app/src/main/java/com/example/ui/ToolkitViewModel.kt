@@ -40,6 +40,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
 import java.io.FileInputStream
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -564,8 +565,39 @@ class ToolkitViewModel(application: Application) : AndroidViewModel(application)
         } catch (_: Exception) {
             name = uri.lastPathSegment ?: "Selected file"
         }
-        PickedFile(uri = uri, displayName = name, sizeBytes = size)
+        // Copy the pick into app-private storage right away. Gallery / picker
+        // grants are temporary and can be revoked before the user taps "run",
+        // which surfaced as "Unable to open selected image."
+        val local = copyToLocalCache(uri, name)
+        PickedFile(uri = local ?: uri, displayName = name, sizeBytes = size ?: local?.path?.let { File(it).length() })
     }
+
+    private fun copyToLocalCache(uri: Uri, displayName: String): Uri? {
+        return try {
+            val app = getApplication<Application>()
+            val dir = File(app.cacheDir, "inputs").apply { mkdirs() }
+            val safe = displayName.replace(Regex("[^A-Za-z0-9._-]"), "_").takeLast(80)
+            val dest = File(dir, "${System.nanoTime()}_$safe")
+            val copied = app.contentResolver.openInputStream(uri)?.use { input ->
+                dest.outputStream().use { out -> input.copyTo(out) }
+                true
+            } ?: false
+            if (copied && dest.length() > 0L) Uri.fromFile(dest) else {
+                dest.delete()
+                null
+            }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun clearLocalInputs() {
+        try {
+            File(getApplication<Application>().cacheDir, "inputs").deleteRecursively()
+        } catch (_: Exception) {
+        }
+    }
+
 
     private fun runningStatusFor(toolId: ToolId): String = when (toolId) {
         ToolId.BG_REMOVE -> "Isolating subject on device…"
@@ -579,8 +611,13 @@ class ToolkitViewModel(application: Application) : AndroidViewModel(application)
         else -> "Processing locally…"
     }
 
+    init {
+        clearLocalInputs()
+    }
+
     override fun onCleared() {
         super.onCleared()
         backgroundRemover.close()
+        clearLocalInputs()
     }
 }
