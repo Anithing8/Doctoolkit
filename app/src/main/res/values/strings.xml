@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Doc Toolkit</string>
+    <string name="privacy_banner">Files are processed on your device and never uploaded.</string>
+    <string name="search_tools_placeholder">Search tools</string>
+    <string name="clear_search">Clear search</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="toggle_theme">Toggle theme</string>
+    <string name="tab_identity">Portraits</string>
+    <string name="tab_images">Images</string>
+    <string name="tab_pdfs">PDFs</string>
+    <string name="heading_identity">Portraits &amp; Identity</string>
+    <string name="heading_images">Image Studio</string>
+    <string name="heading_pdfs">PDF Workbench</string>
+    <string name="heading_search_results">Search Results</string>
+    <string name="tool_count_format">%1$d Tools</string>
+    <string name="tool_count_single">1 Tool</string>
+    <string name="empty_search_title">No matching tools</string>
+    <string name="empty_search_subtitle">Try searching for PDF, passport, resize, or compress.</string>
+    <string name="back_to_toolkit">Back to toolkit</string>
+    <string name="processing_complete">Processing complete</string>
+    <string name="processing_in_progress">Processing…</string>
+    <string name="save_file">Save to Device</string>
+    <string name="share_file">Share</string>
+    <string name="saved_success_message">Saved to %1$s</string>
+    <string name="select_image">Choose Image</string>
+    <string name="select_images">Choose Images</string>
+    <string name="select_pdf">Choose PDF</string>
+    <string name="select_pdfs">Choose PDFs</string>
+    <string name="change_file">Change</string>
+    <string name="no_file_selected">No file selected yet</string>
+    <string name="files_selected_format">%1$d files selected</string>
+    <string name="pdf_ready_label">PDF ready to save or share</string>
+    <string name="logo_content_description">Doc Toolkit logo</string>
+    <string name="output_preview_description">Processed document preview</string>
+</resources>

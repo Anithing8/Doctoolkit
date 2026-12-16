@@ -1,25 +1,25 @@
-# Doctoolkit 🛠️
+# Doc Toolkit
 
-Hey there! 👋 Welcome to **Doctoolkit**. This is a personal web project I'm putting together to build a handy collection of document and image tools that run directly in the browser. 
+Private, on-device portrait, document, image, and PDF utility suite available as both a **native Android app** (Kotlin + Jetpack Compose) and a **static web app**.
 
-**Live Site:** [anithing8.github.io/Doctoolkit/](https://anithing8.github.io/Doctoolkit/)
+All files are processed locally on your device and never uploaded.
 
-## About the Project
-I'm building this to have a quick, client-side toolkit that runs entirely on your device. The main focus is keeping things lightweight,private, and easy to use without needing to upload your files to external servers. 
+## Included Tools (22)
 
-## Current Tech Stack
-*   HTML5
-*   CSS3
-*   Vanilla JavaScript
+### Portraits & Identity
+- **Portrait Background Remover** — Lightweight on-device human segmentation model (runs offline even on older Android phones) with hair-edge feathering, color-spill cleanup, transparent PNG export, studio backdrops, and soft background blur
+- **Govt Photo & Sig Resizer** — 11 portal presets (PAN, Aadhaar, DL, Voter, Exam, US/UK/EU Visa) with non-distorted framing and optional strict KB cap
+- **Passport Photo Maker** — 35×45mm portraits, optional studio white backdrop, and 4 / 6 / 8-copy printable sheets
+- **Merge ID Cards** — Vertical stack or side-by-side layout
+- **Photo Date Stamp** — Applicant name and DOP caption banner
+- **Signature Clean-up** — Crisp black & white or transparent PNG signature extraction
 
-## How to Run It Locally
-Since it's built with standard frontend web technologies, there's no complicated setup, backend, or build step required. 
+### Image Studio
+- **Compress Image (KB)**, **Exact Pixel Resize** (with aspect ratio lock), **Smart Crop**, **Rotate & Flip**, **Photo Enhancer** (brightness, contrast, saturation sliders), **Document Scanner**, **Watermark Studio**, **Format Converter** (JPG/PNG/WebP), **DPI Modifier** (200/300/600 DPI JFIF metadata)
 
-1. Clone the repo:
-   ```bash
-   git clone [https://github.com/anithing8/Doctoolkit.git](https://github.com/anithing8/Doctoolkit.git)
+### PDF Workbench
+- **Compress PDF**, **Merge PDFs** (with reordering), **Extract Pages**, **Images to PDF** (A4 / US Letter / Fit), **PDF to Image**, **Rotate Document**, **Remove Page**
 
-## 📄 License & Copyright
-
-Copyright © 2026 Abhinav. All rights reserved. 
-This project is open for viewing, but unauthorized commercial hosting, redistribution, or claiming it as your own is strictly prohibited.
+## Structure
+- `app/` — Native Android application (Kotlin, Jetpack Compose, Material 3, bundled ML Kit Selfie Segmentation)
+- `index.html`, `styles.css`, `script.js` — Companion browser web application
