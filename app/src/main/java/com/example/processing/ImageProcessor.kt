@@ -106,9 +106,14 @@ class ImageProcessor(
 
     fun decodeBitmapFromUri(uri: Uri, maxDimension: Int = 4096): Bitmap {
         val boundsOptions = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        context.contentResolver.openInputStream(uri)?.use { stream ->
-            BitmapFactory.decodeStream(stream, null, boundsOptions)
-        } ?: throw IllegalStateException("Unable to open selected image.")
+        // decodeStream returns null when inJustDecodeBounds = true, so success is
+        // judged by the stream opening and the bounds being filled in, not by its result.
+        val stream = context.contentResolver.openInputStream(uri)
+            ?: throw IllegalStateException("Unable to open selected image.")
+        stream.use { BitmapFactory.decodeStream(it, null, boundsOptions) }
+        if (boundsOptions.outWidth <= 0 || boundsOptions.outHeight <= 0) {
+            throw IllegalStateException("Could not read the selected image.")
+        }
 
         var sampleSize = 1
         val largest = max(boundsOptions.outWidth, boundsOptions.outHeight)
